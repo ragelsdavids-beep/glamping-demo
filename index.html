@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glempinga QR demo</title>
+<meta name="claude:search" content="Demo of a guest app for a glamping or holiday cabin site, opened by scanning a QR code in the cabin. Guests see Wi-Fi, check-out time and house rules, and order extras such as sauna heating, hot tub, breakfast basket, firewood or a SUP board. A phone mock-up beside it shows how each order arrives to the owner in a chat, where the owner approves it. Forest-and-lake illustrated header, available in Latvian, English and Russian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14221b,#e8efe9);--mute:light-dark(#56665d,#9fb2a6);--pine:light-dark(#1f4d3a,#2f6f53);--soft:light-dark(#eef3ef,#17261f);--line:light-dark(#d6e0d9,#29392f);--fire:#e2641c;--card:light-dark(#ffffff,#13211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(250px,44vh,380px);background:#2b3f63;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .shade{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(8,20,14,.85))}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px) 22px;color:#fff;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(32px,6vw,50px)}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--fire);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.hero p{margin:8px 0 0;font-size:16px;opacity:.92}
+.lang{position:absolute;top:14px;right:max(5vw,16px);display:flex;background:rgba(10,25,18,.55);border-radius:99px;padding:3px;backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-width:44px;height:38px;border-radius:99px}
+.lang button[aria-pressed=true]{background:#fff;color:#14221b}
+</style>
+<header class="hero">
+<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f63"/><stop offset=".6" stop-color="#c97a4c"/><stop offset="1" stop-color="#f3b46c"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a266"/><stop offset="1" stop-color="#24404c"/></linearGradient>
+<symbol id="pine" viewBox="0 0 20 50"><path d="M10 0 L16 14 L12.5 14 L18.5 28 L13.5 28 L20 43 L0 43 L6.5 28 L1.5 28 L7.5 14 L4 14Z"/><rect x="9" y="43" width="2" height="7"/></symbol>
+</defs>
+<rect width="400" height="220" fill="url(#sky)"/>
+<circle cx="292" cy="128" r="17" fill="#ffd9a2"/>
+<path d="M0 132 Q70 108 150 126 T300 120 T400 128 V156 H0Z" fill="#6f6577" opacity=".75"/>
+<g fill="#3f4d4f">
+<use href="#pine" x="0" y="118" width="12" height="30"/><use href="#pine" x="10" y="112" width="14" height="36"/><use href="#pine" x="24" y="120" width="11" height="28"/><use href="#pine" x="210" y="116" width="12" height="32"/><use href="#pine" x="222" y="110" width="15" height="38"/><use href="#pine" x="238" y="120" width="11" height="28"/><use href="#pine" x="330" y="114" width="13" height="34"/><use href="#pine" x="344" y="120" width="11" height="28"/><use href="#pine" x="356" y="112" width="14" height="36"/><use href="#pine" x="372" y="118" width="12" height="30"/><use href="#pine" x="384" y="114" width="14" height="34"/>
+</g>
+<rect y="148" width="400" height="72" fill="url(#lake)"/>
+<g fill="#ffd9a2" opacity=".7"><rect x="278" y="154" width="28" height="2" rx="1"/><rect x="284" y="161" width="18" height="2" rx="1"/><rect x="288" y="168" width="10" height="2" rx="1"/></g>
+<rect x="196" y="160" width="62" height="3" fill="#3a2a22"/><rect x="204" y="160" width="2" height="9" fill="#3a2a22"/><rect x="248" y="160" width="2" height="9" fill="#3a2a22"/>
+<path d="M0 150 Q60 140 120 146 Q170 150 205 162 L205 220 H0Z" fill="#1d3a2b"/>
+<path d="M70 158 L104 110 L138 158Z" fill="#3a2a22"/><path d="M104 110 L138 158 L126 158Z" fill="#2a1d17"/>
+<path d="M82 158 L104 126 L126 158Z" fill="#5a4031"/>
+<path d="M96 158 V140 H112 V158Z" fill="#ffcf7a"/><path d="M104 140 V158" stroke="#5a4031" stroke-width="1.5"/>
+<rect x="150" y="142" width="30" height="20" fill="#4c372b"/><path d="M146 143 L165 132 L184 143Z" fill="#2a1d17"/><rect x="160" y="149" width="8" height="6" fill="#ffb15e"/>
+<rect x="171" y="126" width="4" height="12" fill="#2a1d17"/>
+<path d="M173 124 C168 116 180 112 174 104 C169 97 179 92 176 84" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+<g fill="#0e2219">
+<use href="#pine" x="-8" y="70" width="44" height="110"/><use href="#pine" x="26" y="96" width="32" height="80"/><use href="#pine" x="356" y="66" width="48" height="120"/><use href="#pine" x="334" y="104" width="30" height="76"/>
+</g>
+<path d="M300 220 Q350 178 400 176 V220Z" fill="#0e2219"/>
+</svg>
+<div class="shade"></div>
+<div class="lang" role="group" aria-label="Valoda"><button id="l-lv" data-l="lv" aria-pressed="true">LV</button><button id="l-en" data-l="en" aria-pressed="false">EN</button><button id="l-ru" data-l="ru" aria-pressed="false">RU</button></div>
+<div class="txt">
+<span class="chip" id="cabin">Mājiņa Nr. 3</span>
+<h1 id="name">Glempings Priedes</h1>
+<p id="welcome">Laipni lūdzam! Viss, kas vajadzīgs atpūtai, ir šeit.</p>
+</div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;gap:32px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.owner{position:sticky;top:20px}}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.q{background:var(--soft);border-radius:14px;padding:12px 14px}
+.q b{display:block;font-size:17px;overflow-wrap:anywhere}
+.q small{color:var(--mute);font-size:13px}
+.q button{margin-top:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:36px;font-size:14px;font-weight:600}
+@media(max-width:520px){.quick{grid-template-columns:1fr 1fr}.q.wifi{grid-column:1/-1}}
+</style>
+<div class="wrap">
+<main>
+<section class="quick" aria-label="Info">
+<div class="q wifi"><small id="t-wifi">Wi‑Fi</small><b>Priedes-Guest</b><small><span id="t-pass">Parole</span>: <strong>mezs2026</strong></small><br><button id="copy">Kopēt paroli</button></div>
+<div class="q"><small id="t-out">Izrakstīšanās</small><b>12:00</b><small id="t-outsub">līdz pusdienlaikam</small></div>
+<div class="q"><small id="t-host">Saimnieks</small><b>Anna</b><small>+371 2555 5555</small></div>
+</section>
+
+<style>
+.sec{margin-top:34px}
+.sec h2{font-size:clamp(26px,4vw,34px)}
+.sec>p{margin:6px 0 16px;color:var(--mute)}
+.svc{display:grid;gap:10px}
+.s{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.s .ic{width:48px;height:48px;border-radius:12px;background:var(--pine);display:grid;place-items:center}
+.s .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s h3{font-family:Manrope,sans-serif;font-weight:700;font-size:17px}
+.s p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.s .pr{font-weight:700;color:var(--fire);font-size:15px;margin-top:4px;display:block}
+.s button{border:0;background:var(--fire);color:#fff;font-weight:700;border-radius:12px;min-height:44px;padding:0 16px}
+@media(max-width:420px){.s{grid-template-columns:40px minmax(0,1fr)}.s .ic{width:40px;height:40px}.s button{grid-column:1/-1}}
+</style>
+<section class="sec">
+<h2 id="t-svc">Pasūtiet uz mājiņu</h2>
+<p id="t-svcsub">Pieprasījums uzreiz aiziet saimniekam, nekas nav jālejupielādē.</p>
+<div class="svc" id="svc"></div>
+</section>
+
+<style>
+.my{display:grid;gap:8px}
+.o{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.o b{display:block}.o small{color:var(--mute);font-size:14px}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.st.wait{background:light-dark(#fdebd9,#3a2615);color:light-dark(#9a420c,#ffb27a)}
+.st.ok{background:light-dark(#dcefe2,#173b28);color:light-dark(#1c5a37,#8fdcaa)}
+.st.no{background:light-dark(#f3dede,#3b1919);color:light-dark(#8e1f1f,#f2a0a0)}
+</style>
+<section class="sec">
+<h2 id="t-my">Mani pasūtījumi</h2>
+<div class="my" id="my" style="margin-top:12px"></div>
+</section>
+
+<style>
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:700;padding:14px 0;cursor:pointer;min-height:44px}
+details ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}
+</style>
+<section class="sec">
+<h2 id="t-info">Noderīgi</h2>
+<div id="info" style="margin-top:8px"></div>
+</section>
+
+<style>
+.cta{margin-top:40px;background:var(--pine);color:#fff;border-radius:20px;padding:24px}
+.cta h2{font-size:clamp(24px,4vw,32px)}
+.cta p{margin:8px 0 0;opacity:.9}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<section class="cta">
+<h2 id="t-cta">Gribat tādu savam glempingam?</h2>
+<p id="t-ctatext">Uzstādām pirmo mēnesi bez maksas. Atbildiet uz ziņu, kurā saņēmāt šo saiti.</p>
+</section>
+<p class="note" id="t-demo">Demo: nosaukums, cenas un kontakti ir piemēri.</p>
+</main>
+
+<style>
+.owner h2{font-size:26px}
+.owner>p{color:var(--mute);margin:6px 0 14px;font-size:15px}
+.phone{background:#111;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scr{background:light-dark(#d7e3d6,#1b2620);border-radius:26px;overflow:hidden;height:520px;display:flex;flex-direction:column}
+.bar{background:light-dark(#ffffff,#22302a);padding:12px 14px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--fire);color:#fff;display:grid;place-items:center;font-weight:700}
+.bar b{display:block;font-size:15px;line-height:1.2}.bar small{color:var(--mute);font-size:13px}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{background:light-dark(#ffffff,#2a3a32);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m b{display:block;font-size:15px}
+.m .row{display:flex;gap:8px;margin-top:8px}
+.m .row button{flex:1;border:0;border-radius:10px;min-height:40px;font-weight:700;font-size:14px}
+.ap{background:var(--pine);color:#fff}.dc{background:light-dark(#eef1ef,#3a4a42)}
+.m .tm{display:block;text-align:right;color:var(--mute);font-size:13px;margin-top:4px}
+.hint{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+<aside class="owner">
+<h2 id="t-owner">Tā to redz saimnieks</h2>
+<p id="t-ownersub">Pasūtījums atnāk Telegram vai WhatsApp ar mājiņas numuru un cenu.</p>
+<div class="phone"><div class="scr">
+<div class="bar"><div class="av">P</div><div><b id="botname">Priedes · pasūtījumi</b><small id="t-bot">bots</small></div></div>
+<div class="chat" id="chat"></div>
+</div></div>
+<p class="hint" id="t-hint">Nospiediet «Apstiprināt», un viesis uzreiz redz statusu.</p>
+</aside>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,15,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 24px;max-height:92%;overflow-y:auto}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{font-size:28px}
+.sheet .d{color:var(--mute);margin:6px 0 14px}
+.lbl{font-weight:700;margin:14px 0 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.step output{font-size:20px;font-weight:700;min-width:24px;text-align:center}
+textarea{width:100%;font:16px Manrope,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);min-height:70px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:18px}
+.tot b{font-size:24px;color:var(--fire)}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts button{min-height:50px;border-radius:14px;font-weight:700;border:0}
+#go{flex:1;background:var(--fire);color:#fff}#x{background:var(--soft);padding:0 18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#14221b;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;transition:transform .3s;z-index:10;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+<div class="sheet">
+<h2 id="sh-t"></h2>
+<p class="d" id="sh-d"></p>
+<div id="sh-day"><span class="lbl" id="t-day">Diena</span><div class="chips" id="days"></div></div>
+<div id="sh-time"><span class="lbl" id="t-time">Laiks</span><div class="chips" id="times"></div></div>
+<div id="sh-n"><span class="lbl" id="t-n">Personas</span><div class="step"><button id="minus" aria-label="−">−</button><output id="n">2</output><button id="plus" aria-label="+">+</button></div></div>
+<label class="lbl" for="note" id="t-note">Komentārs saimniekam</label>
+<textarea id="note" placeholder=""></textarea>
+<div class="tot"><span id="t-tot">Kopā</span><b id="sum">0 €</b></div>
+<div class="acts"><button id="x">Atcelt</button><button id="go">Nosūtīt pasūtījumu</button></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+lv:{cabin:'Mājiņa Nr. 3',welcome:'Laipni lūdzam! Viss, kas vajadzīgs atpūtai, ir šeit.',wifi:'Wi‑Fi',pass:'Parole',copy:'Kopēt paroli',copied:'Parole nokopēta',out:'Izrakstīšanās',outsub:'līdz pusdienlaikam',host:'Saimnieks',svc:'Pasūtiet uz mājiņu',svcsub:'Pieprasījums uzreiz aiziet saimniekam, nekas nav jālejupielādē.',order:'Pasūtīt',day:'Diena',time:'Laiks',people:'Personas',hours:'Stundas',qty:'Maisi',note:'Komentārs saimniekam',noteph:'Piemēram: lūdzu, vēl divus dvieļus',tot:'Kopā',send:'Nosūtīt pasūtījumu',cancel:'Atcelt',my:'Mani pasūtījumi',none:'Vēl nav pasūtījumu.',wait:'Gaida apstiprinājumu',ok:'Apstiprināts',no:'Atteikts',owner:'Tā to redz saimnieks',ownersub:'Pasūtījums atnāk Telegram vai WhatsApp ar mājiņas numuru un cenu.',neworder:'Jauns pasūtījums',approve:'Apstiprināt',decline:'Atteikt',hint:'Nospiediet «Apstiprināt», un viesis uzreiz redz statusu.',bot:'bots',orders:'pasūtījumi',info:'Noderīgi',cta:'Gribat tādu savam glempingam?',ctatext:'Uzstādām pirmo mēnesi bez maksas. Atbildiet uz ziņu, kurā saņēmāt šo saiti.',demo:'Demo: nosaukums, cenas un kontakti ir piemēri.',today:'Šodien',tomorrow:'Rīt',sent:'Pasūtījums nosūtīts saimniekam',okmsg:'Saimnieks apstiprināja pasūtījumu',nomsg:'Saimnieks atteica pasūtījumu',per:' / pers.',perh:' / st.',perq:' / maiss',cab:'Mājiņa 3',
+info_:[['Mājas noteikumi',['Klusums no 23:00 līdz 8:00','Smēķēt tikai pie ugunskura vietas','Mājdzīvnieki laipni gaidīti, ja par tiem brīdināts']],['Apkārtnē',['Veikals 4 km, atvērts līdz 22:00','Meža taka ap ezeru, 5 km','Laivu un SUP noma pie laipas']],['Kā mūs atrast',['Pēc ceļa zīmes pagriezieties pa labi uz meža ceļu','Stāvvieta pie vārtiem, mājiņas 100 m pa taku']]]},
+en:{cabin:'Cabin No. 3',welcome:'Welcome! Everything you need for your stay is here.',wifi:'Wi‑Fi',pass:'Password',copy:'Copy password',copied:'Password copied',out:'Check-out',outsub:'by noon',host:'Host',svc:'Order to your cabin',svcsub:'Your request goes straight to the host, nothing to download.',order:'Order',day:'Day',time:'Time',people:'People',hours:'Hours',qty:'Bags',note:'Note for the host',noteph:'For example: two more towels, please',tot:'Total',send:'Send order',cancel:'Cancel',my:'My orders',none:'No orders yet.',wait:'Waiting for host',ok:'Confirmed',no:'Declined',owner:'What the host sees',ownersub:'Each order arrives in Telegram or WhatsApp with the cabin number and price.',neworder:'New order',approve:'Approve',decline:'Decline',hint:'Tap “Approve” and the guest sees the status right away.',bot:'bot',orders:'orders',info:'Good to know',cta:'Want this for your glamping?',ctatext:'We set it up free for the first month. Just reply to the message this link came in.',demo:'Demo: name, prices and contacts are examples.',today:'Today',tomorrow:'Tomorrow',sent:'Order sent to the host',okmsg:'The host confirmed your order',nomsg:'The host declined your order',per:' / person',perh:' / hour',perq:' / bag',cab:'Cabin 3',
+info_:[['House rules',['Quiet hours 23:00 to 8:00','Smoking only at the fire pit','Pets welcome if you let us know']],['Nearby',['Shop 4 km away, open until 22:00','Forest trail around the lake, 5 km','Boat and SUP rental at the jetty']],['How to find us',['After the sign, turn right onto the forest road','Parking by the gate, cabins 100 m along the path']]]},
+ru:{cabin:'Домик № 3',welcome:'Добро пожаловать! Всё для отдыха — здесь.',wifi:'Wi‑Fi',pass:'Пароль',copy:'Скопировать пароль',copied:'Пароль скопирован',out:'Выезд',outsub:'до полудня',host:'Хозяйка',svc:'Заказать в домик',svcsub:'Заявка сразу уходит хозяину, ничего скачивать не нужно.',order:'Заказать',day:'День',time:'Время',people:'Человек',hours:'Часов',qty:'Мешков',note:'Комментарий хозяину',noteph:'Например: ещё два полотенца, пожалуйста',tot:'Итого',send:'Отправить заказ',cancel:'Отмена',my:'Мои заказы',none:'Заказов пока нет.',wait:'Ждёт подтверждения',ok:'Подтверждён',no:'Отклонён',owner:'Так это видит хозяин',ownersub:'Заказ приходит в Telegram или WhatsApp с номером домика и ценой.',neworder:'Новый заказ',approve:'Подтвердить',decline:'Отклонить',hint:'Нажмите «Подтвердить», и гость сразу увидит статус.',bot:'бот',orders:'заказы',info:'Полезное',cta:'Хотите такое для своего глэмпинга?',ctatext:'Первый месяц ставим бесплатно. Просто ответьте на сообщение, в котором пришла эта ссылка.',demo:'Демо: название, цены и контакты — примеры.',today:'Сегодня',tomorrow:'Завтра',sent:'Заказ отправлен хозяину',okmsg:'Хозяин подтвердил заказ',nomsg:'Хозяин отклонил заказ',per:' / чел.',perh:' / час',perq:' / мешок',cab:'Домик 3',
+info_:[['Правила дома',['Тишина с 23:00 до 8:00','Курить только у костровой','С питомцами можно, если предупредить']],['Рядом',['Магазин в 4 км, открыт до 22:00','Лесная тропа вокруг озера, 5 км','Прокат лодок и SUP у мостков']],['Как нас найти',['После указателя направо на лесную дорогу','Парковка у ворот, домики в 100 м по тропе']]]}
+};
+const IC={
+sauna:'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/><path d="M4 21h16"/>',
+tub:'<path d="M3 11h18v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+food:'<path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1a3 3 0 0 1 0 6h-2M8 3v3M12 3v3"/>',
+wood:'<circle cx="7" cy="16" r="3"/><circle cx="17" cy="16" r="3"/><circle cx="12" cy="9" r="3"/><path d="M7 16h.01M17 16h.01M12 9h.01"/>',
+sup:'<path d="M5 19L19 5"/><path d="M16 3l5 5-3 1-3-3z"/><path d="M3 21c3-1 5-3 6-6"/>',
+late:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const S=[
+{id:'sauna',ic:'sauna',p:40,u:'',mode:'',times:['17:00','18:00','19:00','20:00','21:00'],n:{lv:'Pirts iekurināšana',en:'Heat the sauna',ru:'Растопить баню'},d:{lv:'Iekurinām apmēram 2 stundas pirms laika. Slotiņas un dvieļi iekļauti.',en:'We start heating about 2 hours before. Whisks and towels included.',ru:'Растопим примерно за 2 часа. Веники и полотенца включены.'}},
+{id:'tub',ic:'tub',p:60,u:'',mode:'',times:['18:00','19:00','20:00','21:00'],n:{lv:'Kubls',en:'Hot tub',ru:'Кубл (купель)'},d:{lv:'Ūdens līdz 39 °C, 3 stundas zem zvaigznēm.',en:'Water up to 39 °C, 3 hours under the stars.',ru:'Вода до 39 °C, 3 часа под звёздами.'}},
+{id:'food',ic:'food',p:15,u:'per',mode:'people',times:['08:00','09:00','10:00'],n:{lv:'Brokastu grozs',en:'Breakfast basket',ru:'Корзина с завтраком'},d:{lv:'Vietējā maize, siers, olas un kafija. Atnesam pie durvīm.',en:'Local bread, cheese, eggs and coffee, left at your door.',ru:'Местный хлеб, сыр, яйца и кофе. Принесём к двери.'}},
+{id:'wood',ic:'wood',p:8,u:'perq',mode:'qty',times:null,n:{lv:'Malka ugunskuram',en:'Firewood',ru:'Дрова для костра'},d:{lv:'Sauss bērzs, atvedam 30 minūšu laikā.',en:'Dry birch, delivered within 30 minutes.',ru:'Сухая берёза, привезём за 30 минут.'}},
+{id:'sup',ic:'sup',p:15,u:'perh',mode:'hours',times:['10:00','12:00','14:00','16:00'],n:{lv:'SUP dēlis',en:'SUP board',ru:'SUP-доска'},d:{lv:'Dēlis, airis un veste gaidīs pie laipas.',en:'Board, paddle and vest waiting at the jetty.',ru:'Доска, весло и жилет будут ждать у мостков.'}},
+{id:'late',ic:'late',p:20,u:'',mode:'',times:['13:00','14:00','15:00'],n:{lv:'Vēlā izrakstīšanās',en:'Late check-out',ru:'Поздний выезд'},d:{lv:'Paliekat ilgāk, ja nākamie viesi ierodas vēlāk.',en:'Stay longer when the next guests arrive later.',ru:'Останьтесь дольше, если следующие гости приедут позже.'}}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='lv';
+try{const s=localStorage.getItem('qr-lang');if(T[s])L=s}catch(e){}
+let orders=[{id:1,s:'food',day:'tomorrow',time:'09:00',n:2,note:'',st:'ok',at:'10:42'}];
+let cur=null,sel={day:'today',time:null,n:2};
+let name='Glempings Priedes';
+const nowT=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const sum=(s,n)=>s.mode?s.p*n:s.p;
+const unit=s=>s.u?T[L][s.u]:'';
+const desc=o=>{const s=S.find(x=>x.id===o.s),t=T[L];let a=[];if(s.times)a.push(t[o.day]+' '+o.time);if(s.mode==='people')a.push(o.n+' '+t.people.toLowerCase());if(s.mode==='hours')a.push(o.n+' '+t.hours.toLowerCase());if(s.mode==='qty')a.push(o.n+' '+t.qty.toLowerCase());return a.join(' · ')};
+
+function readName(){
+const h=decodeURIComponent(location.hash.slice(1));
+name=h?h.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' '):'Glempings Priedes';
+$('name').textContent=name;
+const short=name.replace(/^Glempings\s+/i,'');
+$('botname').textContent=short+' · '+T[L].orders;
+document.querySelector('.av').textContent=short[0]||'P';
+}
+
+function renderSvc(){
+$('svc').innerHTML=S.map(s=>`<div class="s"><div class="ic"><svg viewBox="0 0 24 24">${IC[s.ic]}</svg></div><div><h3>${s.n[L]}</h3><p>${s.d[L]}</p><span class="pr">${s.p} €${unit(s)}</span></div><button id="o-${s.id}" data-s="${s.id}">${T[L].order}</button></div>`).join('');
+}
+function renderMy(){
+const t=T[L];
+$('my').innerHTML=orders.length?orders.slice().reverse().map(o=>{const s=S.find(x=>x.id===o.s);return `<div class="o"><div><b>${s.n[L]} · ${sum(s,o.n)} €</b><small>${desc(o)}</small></div><span class="st ${o.st}">${t[o.st]}</span></div>`}).join(''):`<p>${t.none}</p>`;
+}
+function renderChat(){
+const t=T[L];
+$('chat').innerHTML=orders.map(o=>{const s=S.find(x=>x.id===o.s);return `<div class="m"><b>${t.neworder}</b>${t.cab} · ${s.n[L]}<br>${desc(o)}<br><strong>${sum(s,o.n)} €</strong>${o.note?'<br>«'+esc(o.note)+'»':''}${o.st==='wait'?`<div class="row"><button class="ap" data-a="ok" data-i="${o.id}">${t.approve}</button><button class="dc" data-a="no" data-i="${o.id}">${t.decline}</button></div>`:`<div class="row"><span class="st ${o.st}">${t[o.st]}</span></div>`}<span class="tm">${o.at}</span></div>`}).join('');
+$('chat').scrollTop=$('chat').scrollHeight;
+}
+function renderInfo(){
+$('info').innerHTML=T[L].info_.map((b,i)=>`<details${i===0?' open':''}><summary>${b[0]}</summary><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+}
+function texts(){
+const t=T[L];
+document.documentElement.lang=L;
+const m={cabin:'cabin',welcome:'welcome','t-wifi':'wifi','t-pass':'pass',copy:'copy','t-out':'out','t-outsub':'outsub','t-host':'host','t-svc':'svc','t-svcsub':'svcsub','t-my':'my','t-info':'info','t-cta':'cta','t-ctatext':'ctatext','t-demo':'demo','t-owner':'owner','t-ownersub':'ownersub','t-hint':'hint','t-bot':'bot','t-day':'day','t-time':'time','t-note':'note','t-tot':'tot',x:'cancel',go:'send'};
+for(const k in m)$(k).textContent=t[m[k]];
+$('note').placeholder=t.noteph;
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+}
+function all(){texts();readName();renderSvc();renderMy();renderChat();renderInfo();if(cur)sheet()}
+
+function sheet(){
+const s=cur,t=T[L];
+$('sh-t').textContent=s.n[L];
+$('sh-d').textContent=s.d[L]+' '+s.p+' €'+unit(s);
+$('sh-day').hidden=$('sh-time').hidden=!s.times;
+if(s.times){
+$('days').innerHTML=['today','tomorrow'].map(d=>`<button id="d-${d}" data-d="${d}" aria-pressed="${sel.day===d}">${t[d]}</button>`).join('');
+$('times').innerHTML=s.times.map(x=>`<button id="tm-${x.replace(':','')}" data-t="${x}" aria-pressed="${sel.time===x}">${x}</button>`).join('');
+}
+$('sh-n').hidden=!s.mode;
+$('t-n').textContent=t[s.mode]||'';
+$('n').textContent=sel.n;
+$('sum').textContent=sum(s,sel.n)+' €';
+}
+function open(id){
+cur=S.find(s=>s.id===id);
+sel={day:'today',time:cur.times?cur.times[Math.min(2,cur.times.length-1)]:null,n:cur.mode==='people'?2:1};
+$('note').value='';
+sheet();
+$('ov').classList.add('on');
+$('go').focus();
+}
+function close(){$('ov').classList.remove('on');cur=null}
+let tt;
+function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+
+$('svc').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)open(b.dataset.s)});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel.day=b.dataset.d;sheet()}});
+$('times').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel.time=b.dataset.t;sheet()}});
+$('minus').addEventListener('click',()=>{if(sel.n>1){sel.n--;sheet()}});
+$('plus').addEventListener('click',()=>{if(sel.n<10){sel.n++;sheet()}});
+$('x').addEventListener('click',close);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+$('go').addEventListener('click',()=>{
+orders.push({id:Date.now(),s:cur.id,day:sel.day,time:sel.time,n:sel.n,note:$('note').value.trim().slice(0,200),st:'wait',at:nowT()});
+close();renderMy();renderChat();toast(T[L].sent);
+if(matchMedia('(max-width:899px)').matches)setTimeout(()=>$('t-owner').scrollIntoView({behavior:'smooth',block:'start'}),900);
+});
+$('chat').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const o=orders.find(x=>String(x.id)===b.dataset.i);if(!o)return;o.st=b.dataset.a;renderChat();renderMy();toast(T[L][o.st==='ok'?'okmsg':'nomsg'])});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mezs2026');toast(T[L].copied)}catch(e){toast('mezs2026')}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('qr-lang',L)}catch(err){}all()});
+window.addEventListener('hashchange',readName);
+all();
+}
+</script>
+</body>
+</html>
