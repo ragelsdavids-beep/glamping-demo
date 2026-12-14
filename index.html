@@ -84,7 +84,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--fire);outlin
 <div class="wrap">
 <main>
 <section class="quick" aria-label="Info">
-<div class="q wifi"><small id="t-wifi">Wi‑Fi</small><b>Priedes-Guest</b><small><span id="t-pass">Parole</span>: <strong>mezs2026</strong></small><br><button id="copy">Kopēt paroli</button></div>
+<div class="q wifi"><small id="t-wifi">Wi‑Fi</small><b id="wifi">Priedes-Guest</b><small><span id="t-pass">Parole</span>: <strong>mezs2026</strong></small><br><button id="copy">Kopēt paroli</button></div>
 <div class="q"><small id="t-out">Izrakstīšanās</small><b>12:00</b><small id="t-outsub">līdz pusdienlaikam</small></div>
 <div class="q"><small id="t-host">Saimnieks</small><b>Anna</b><small>+371 2555 5555</small></div>
 </section>
@@ -255,6 +255,7 @@ $('name').textContent=name;
 const short=name.replace(/^Glempings\s+/i,'');
 $('botname').textContent=short+' · '+T[L].orders;
 document.querySelector('.av').textContent=short[0]||'P';
+$('wifi').textContent=(short.replace(/\s+/g,'')||'Priedes')+'-Guest';
 }
 
 function renderSvc(){
